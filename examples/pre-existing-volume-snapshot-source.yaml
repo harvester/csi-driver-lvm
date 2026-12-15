@@ -18,7 +18,7 @@ parameters:
   vgName: VOLUME_GROUP_NAME
 provisioner: lvm.driver.harvesterhci.io
 reclaimPolicy: Delete
-volumeBindingMode: WaitForFirstConsumer
+volumeBindingMode: Immediate
 allowVolumeExpansion: false
 allowedTopologies:
 - matchLabelExpressions:

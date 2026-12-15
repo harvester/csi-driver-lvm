@@ -8,7 +8,7 @@ parameters:
   vgName: vg01
 provisioner: lvm.driver.harvesterhci.io
 reclaimPolicy: Delete
-volumeBindingMode: WaitForFirstConsumer
+volumeBindingMode: Immediate
 allowedTopologies:
 - matchLabelExpressions:
   - key: topology.lvm.csi/node
