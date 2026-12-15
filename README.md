@@ -8,6 +8,12 @@ Harvester-CSI-Driver-LVM utilizes local storage to provide persistent storage fo
 
 Before you use it, you should have the pre-established Volume Group (VG) on that node. The VG name will be specified in the StorageClass.
 
+Use `volumeBindingMode: Immediate` for LVM StorageClasses. Each StorageClass
+already pins a single node through `allowedTopologies`, so
+`WaitForFirstConsumer` gains nothing, and it blocks Harvester flows that wait
+for a PVC to bind before starting the VM, such as restoring a VM snapshot to
+the existing VM ([harvester/harvester#10665](https://github.com/harvester/harvester/issues/10665)).
+
 The Harvester-CSI-Driver-LVM provides the following features:
 - OnDemand Creation of Logical Volume (LV).
 - Support LVM type Striped and DM-Thin.
